@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Drishti's Surprise Journey</title>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    section {
+      height: 100vh;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 30px;
+      box-sizing: border-box;
+      scroll-snap-align: start;
+    }
+
+    /* Page 1 */
+    #page1 {
+      background: linear-gradient(145deg, #ffe8f0, #d9f1ff);
+      color: #444;
+    }
+
+    .message span {
+      display: block;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: reveal 1s forwards;
+    }
+
+    .message span:nth-child(1) { animation-delay: 1s; }
+    .message span:nth-child(2) { animation-delay: 3s; }
+    .message span:nth-child(3) { animation-delay: 5s; }
+    .message span:nth-child(4) { animation-delay: 7s; }
+
+    @keyframes reveal {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .next-button {
+      margin-top: 40px;
+      padding: 12px 24px;
+      font-size: 1em;
+      background: #ff9aa2;
+      border: none;
+      border-radius: 8px;
+      color: white;
+      cursor: pointer;
+      animation: pulse 2s infinite;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+      100% { transform: scale(1); }
+    }
+
+    /* Page 2 - Poem */
+    #page2 {
+      background: linear-gradient(145deg, #f8e1f4, #e0f7ff);
+      color: #333;
+      font-family: 'Georgia', serif;
+    }
+
+    .poem span {
+      display: block;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeInUp 1.5s forwards;
+    }
+
+    .poem span:nth-child(1) { animation-delay: 1s; }
+    .poem span:nth-child(2) { animation-delay: 3s; }
+    .poem span:nth-child(3) { animation-delay: 5s; }
+    .poem span:nth-child(4) { animation-delay: 7s; }
+    .poem span:nth-child(5) { animation-delay: 9s; }
+    .poem span:nth-child(6) { animation-delay: 11s; }
+
+    @keyframes fadeInUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Page 3 - Riddle */
+    #page3 {
+      background: linear-gradient(to top, #0f2027, #203a43, #2c5364);
+      color: white;
+      font-family: 'Georgia', serif;
+    }
+
+    input[type="text"] {
+      padding: 10px;
+      font-size: 1em;
+      border: none;
+      border-radius: 8px;
+      width: 60%;
+      max-width: 300px;
+      text-align: center;
+    }
+
+    .message.show {
+      opacity: 1;
+      transition: opacity 1s ease-in;
+    }
+
+    /* Page 4 - Letter */
+    #page4 {
+      background: linear-gradient(120deg, #fceff9, #e2f7f4);
+      font-family: 'Georgia', serif;
+    }
+
+    .letter-container {
+      background: white;
+      border-radius: 12px;
+      padding: 40px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+      max-width: 600px;
+      font-size: 1.2em;
+      line-height: 1.6;
+      white-space: pre-wrap;
+    }
+
+    /* Page 5 - Gallery */
+    #page5 {
+      background: #fff9f4;
+      color: #333;
+      font-family: 'Georgia', serif;
+    }
+
+    .gallery {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      max-width: 900px;
+    }
+
+    .gallery img {
+      width: 250px;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 12px;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+      transition: transform 0.3s ease;
+    }
+
+    .gallery img:hover {
+      transform: scale(1.03);
+    }
+
+    /* Page 6 - Countdown */
+    #page6 {
+      background: linear-gradient(to top, #fff1f2, #ffe3e3);
+      color: #5a3e3e;
+      font-family: 'Georgia', serif;
+    }
+
+    .countdown {
+      font-size: 2.5em;
+      font-weight: bold;
+      background: #fff;
+      padding: 20px 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .nav-btn {
+      margin-top: 30px;
+      padding: 10px 20px;
+      background: #d87393;
+      border: none;
+      color: white;
+      font-size: 1em;
+      border-radius: 8px;
+      cursor: pointer;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PAGE 1 -->
+  <section id="page1">
+    <div class="message">
+      <span>Hey Drishti…</span>
+      <span>Welcome to a secret trail of stars,</span>
+      <span>Made only for the girl who taught the moon how to blush.</span>
+      <span>One page at a time, I’ll show you… that even silence can speak in love.</span>
+    </div>
+    <a href="#page2" class="next-button">Next Surprise →</a>
+  </section>
+
+  <!-- PAGE 2 -->
+  <section id="page2">
+    <div class="poem">
+      <span>In the hush of every fading light,</span>
+      <span>I whisper your name to the stars each night.</span>
+      <span>Your eyes—two moons I dare not chase,</span>
+      <span>They hold galaxies I long to embrace.</span>
+      <span>If silence could speak, it would sigh your name,</span>
+      <span>In languages only our souls could claim.</span>
+    </div>
+    <a href="#page3" class="next-button">Next Surprise →</a>
+  </section>
+
+  <!-- PAGE 3 -->
+  <section id="page3">
+    <div class="riddle">
+      <p>"I am not the moon, yet I hold its calm.<br>
+      I am not words, yet I speak in psalms.<br>
+      I see without speaking, I feel without sound,<br>
+      My name is yours, in meaning and bound.<br>
+      Who am I?"</p>
+      <input type="text" id="answer" placeholder="Your answer here..." />
+      <br><br>
+      <button onclick="checkAnswer()">Reveal</button>
+      <div id="secretMessage" class="message" style="opacity:0; margin-top:20px;"></div>
+    </div>
+    <a href="#page4" class="next-button">Next Surprise →</a>
+  </section>
+
+  <!-- PAGE 4 -->
+  <section id="page4">
+    <div class="letter-container" id="letter"></div>
+    <a href="#page5" id="nextButton" class="nav-btn hidden">Next Surprise →</a>
+  </section>
+
+  <!-- PAGE 5 -->
+  <section id="page5">
+    <h1>Her Family, Her Home</h1>
+    <p>These are the faces who shaped her world —  
+    the smiles that made Drishti who she is.</p>
+    <div class="gallery">
+      <img src="photo1.jpg" alt="Drishti and her mom" />
+      <img src="photo2.jpg" alt="Family gathering" />
+      <img src="photo3.jpg" alt="Laughing moment" />
+      <img src="photo4.jpg" alt="Childhood photo" />
+    </div>
+    <a href="#page6" class="next-button">Final Surprise →</a>
+  </section>
+
+  <!-- PAGE 6 -->
+  <section id="page6">
+    <div id="countdown" class="countdown"></div>
+    <div id="birthdayMessage" class="hidden">
+      <h1>Happy Birthday Drishti 🎉</h1>
+      <p>Today the world got a little brighter — because you were born.</p>
+    </div>
+  </section>
+
+  <script>
+    // Riddle answer
+    function checkAnswer() {
+      const input = document.getElementById("answer").value.toLowerCase();
+      const msg = document.getElementById("secretMessage");
+      if (input.includes("drishti")) {
+        msg.innerHTML = "Yes. It's always been you. 🌸";
+      } else {
+        msg.innerHTML = "That's not quite it. Try thinking with your heart.";
+      }
+      msg.style.opacity = 1;
+    }
+
+    // Typing effect for letter
+    const letterText = `Dear Drishti,
+
+I've written a hundred letters and deleted ninety-nine.
+Not because the words weren’t right —
+but because none felt worthy of you.
+
+This one, I’ll let speak — typos, trembles, and all.
+
+Thank you for being gentle in a world that often isn’t.
+Thank you for existing exactly as you are.
+
+Happy early birthday, starlight. 🌟
+`;
+
+    const letterContainer = document.getElementById("letter");
+    const nextButton = document.getElementById("nextButton");
+
+    let index = 0;
+    function typeLetter() {
+      if (index < letterText.length) {
+        letterContainer.innerHTML += letterText.charAt(index);
+        index++;
+        setTimeout(typeLetter, 40);
+      } else {
+        nextButton.classList.remove("hidden");
+      }
+    }
+    window.addEventListener("DOMContentLoaded", typeLetter);
+
+    // Countdown logic
+    const countdownElement = document.getElementById("countdown");
+    const birthdayMessage = document.getElementById("birthdayMessage");
+
+    function updateCountdown() {
+      const now = new Date();
+      const birthday = new Date("August 23, 2025 00:00:00");
+
+      const diff = birthday - now;
+
+      if (diff <= 0) {
+        clearInterval(timer);
+        countdownElement.classList.add("hidden");
+        birthdayMessage.classList.remove("hidden");
+      } else {
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((diff / (1000 * 60)) % 60);
+        const seconds = Math.floor((diff / 1000) % 60);
+
+        countdownElement.innerHTML = `${days}d ${hours}h ${minutes}m ${seconds}s until Drishti’s Day 🎂`;
+      }
+    }
+
+    const timer = setInterval(updateCountdown, 1000);
+    updateCountdown(); // call immediately
+  </script>
+</body>
+</html>
